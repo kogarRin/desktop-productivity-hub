@@ -1,16 +1,19 @@
 /// <reference types="vite/client" />
 
-// preload 暴露给渲染进程的 API（TS 7 下独立 .d.ts 里的 declare global 不生效，
-// 这里用顶层声明扩展全局作用域）
-interface ClipboardChangePayload {
-    text: string;
-    timestamp: number;
-}
+import type {ClipboardChangePayload, ClipboardRow, ClipboardRowInput} from '@type/clipboard'
 
-interface Window {
-    api: {
-        onClipboardChange: (
-            callback: (data: ClipboardChangePayload) => void
-        ) => () => void;
-    };
+// preload 暴露给渲染进程的 API
+// 类型定义见 src/type/clipboard.ts（跨进程共享）
+declare global {
+    interface Window {
+        api: {
+            onClipboardChange: (
+                callback: (data: ClipboardChangePayload) => void
+            ) => () => void;
+            /** 读取最近的剪贴板记录 */
+            getRecent: () => Promise<ClipboardRow[]>;
+            /** 新增一条剪贴板记录 */
+            insertRecent: (item: ClipboardRowInput) => Promise<ClipboardRow>;
+        };
+    }
 }

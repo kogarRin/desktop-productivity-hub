@@ -1,9 +1,10 @@
 import {useEffect, useRef, useState} from 'react'
-import { DownOutlined } from '@ant-design/icons'
+import {DownOutlined} from '@ant-design/icons'
 import QuickAccessCard from '@/pages/Clipboard/components/QuickAccessCard'
 import ClipboardSection from '@/pages/Clipboard/components/ClipboardSection'
-import { BookmarkIcon } from '@/pages/Clipboard/components/icons'
-import { pinnedItems, recentItems } from '@/pages/Clipboard/data'
+import {BookmarkIcon} from '@/pages/Clipboard/components/icons'
+import {pinnedItems, recentItems} from '@/pages/Clipboard/data'
+import type {ClipboardChangePayload} from '@type/clipboard'
 import '@/pages/Clipboard/index.css'
 
 function Clipboard(): React.JSX.Element {
@@ -23,13 +24,11 @@ function Clipboard(): React.JSX.Element {
         // 浏览器预览等没有 preload 的环境下跳过订阅
         if (!window.api?.onClipboardChange) return
 
-        const unsubscribe = window.api.onClipboardChange(
+        return window.api.onClipboardChange(
             (data: ClipboardChangePayload) => {
                 setLatestText(data.text)
             }
         )
-
-        return unsubscribe
     }, [])
 
 

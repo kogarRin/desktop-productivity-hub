@@ -1,5 +1,6 @@
 import {contextBridge, ipcRenderer} from 'electron'
 import {electronAPI, ElectronAPI} from '@electron-toolkit/preload'
+import {ClipboardChangePayload, ClipboardRow, ClipboardRowInput} from '../type/clipboard'
 
 declare global {
     interface Window {
@@ -9,14 +10,10 @@ declare global {
 }
 
 // Custom APIs for renderer
-interface ClipboardChangePayload {
-    text: string
-    timestamp: number
-}
+
 
 const api = {
     onClipboardChange: (callback: (data: ClipboardChangePayload) => void): (() => void) => {
-
         const listener = (_event: Electron.IpcRendererEvent, data: ClipboardChangePayload): void => {
             callback(data)
         }
@@ -29,7 +26,14 @@ const api = {
                 listener
             )
         }
-    }
+    },
+
+    /** 读取最近的剪贴板记录 */
+    getRecent: (): Promise<ClipboardRow[]> => ipcRenderer.invoke('clipboard:get-recent'),
+
+    /** 新增一条剪贴板记录 */
+    insertRecent: (item: ClipboardRowInput): Promise<ClipboardRow> =>
+        ipcRenderer.invoke('clipboard:insert-recent', item)
 }
 
 if (process.contextIsolated) {

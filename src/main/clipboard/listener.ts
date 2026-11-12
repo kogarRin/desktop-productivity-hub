@@ -1,10 +1,12 @@
-// main/clipboard.ts
 import { clipboard, BrowserWindow } from 'electron'
 
 let lastText = ''
 
 let timer: NodeJS.Timeout | null = null
 
+/**
+ * 启用Windows剪切板监听
+ */
 export function startClipboardMonitor() {
 
     if (timer) return
