@@ -1,0 +1,59 @@
+/* 剪贴板条目卡片 */
+.clip-item {
+    padding: 14px 16px;
+    border: 1px solid #303642;
+    border-radius: 12px;
+    background: #20242d;
+    transition: border-color 0.15s;
+}
+
+.clip-item:hover {
+    border-color: #3d4656;
+}
+
+.clip-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.clip-tag {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #2a303c;
+    color: #cbd5e1;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.clip-tag.is-pinned {
+    background: rgba(245, 158, 11, 0.12);
+    color: #f59e0b;
+}
+
+.clip-item-pin {
+    flex-shrink: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.clip-item-pin.is-pinned {
+    color: #f59e0b;
+}
+
+.clip-item-content {
+    margin: 12px 0 0;
+    overflow: hidden;
+    color: #e5e7eb;
+    font-size: 15px;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.clip-item-meta {
+    margin: 8px 0 0;
+    color: #6b7280;
+    font-size: 12px;
+}

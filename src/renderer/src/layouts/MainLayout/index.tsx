@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { MenuProps } from 'antd'
 import { Layout, Menu } from 'antd'
+import { useLocation, useNavigate } from 'react-router-dom'
 import {
     AppstoreOutlined,
     SearchOutlined,
@@ -15,26 +16,34 @@ interface MainLayoutProps {
     children: ReactNode;
 }
 
+// key 与路由路径一致，Menu 选中项由当前 pathname 推导
 const menuItems: MenuProps['items'] = [
     {
         type: 'group',
         label: 'WORKSPACE',
         children: [
-            { key: 'dashboard', icon: <AppstoreOutlined />, label: '首页' },
-            { key: 'launcher', icon: <SearchOutlined />, label: '快速启动' },
-            { key: 'clipboard', icon: <SnippetsOutlined />, label: '剪贴板' },
+            { key: '/', icon: <AppstoreOutlined />, label: '首页' },
+            { key: '/launcher', icon: <SearchOutlined />, label: '快速启动' },
+            { key: '/clipboard', icon: <SnippetsOutlined />, label: '剪贴板' },
         ],
     },
     {
         type: 'group',
         label: 'PREFERENCES',
         children: [
-            { key: 'settings', icon: <SettingOutlined />, label: '设置' },
+            { key: '/settings', icon: <SettingOutlined />, label: '设置' },
         ],
     },
 ];
 
 function MainLayout({ children }: MainLayoutProps) {
+    const navigate = useNavigate()
+    const { pathname } = useLocation()
+
+    const handleMenuClick: MenuProps['onClick'] = ({ key }) => {
+        if (key !== pathname) navigate(key)
+    }
+
     return (
         <Layout className="main-layout">
             {/* 顶部标题栏（无边框窗口拖拽区） */}
@@ -55,7 +64,8 @@ function MainLayout({ children }: MainLayoutProps) {
                             className="app-menu"
                             mode="inline"
                             items={menuItems}
-                            defaultSelectedKeys={['dashboard']}
+                            selectedKeys={[pathname]}
+                            onClick={handleMenuClick}
                         />
                         <div className="sidebar-footer">Version 1.0.0</div>
                     </div>

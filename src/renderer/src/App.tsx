@@ -2,6 +2,10 @@ import {ConfigProvider, theme} from 'antd';
 import zhCN from 'antd/locale/zh_CN';
 import MainLayout from '@/layouts/MainLayout';
 import Dashboard from '@/pages/Dashboard';
+import { HashRouter, Routes, Route } from 'react-router-dom'
+import Clipboard from "@/pages/Clipboard";
+import Launcher from "@/pages/Launcher";
+import Settings from "@/pages/Settings";
 
 function App() {
     return (
@@ -21,9 +25,16 @@ function App() {
                 },
             }}
         >
-            <MainLayout>
-                <Dashboard/>
-            </MainLayout>
+            <HashRouter>
+                <MainLayout>
+                    <Routes>
+                        <Route path="/" element={<Dashboard/>}/>
+                        <Route path="/launcher" element={<Launcher/>}/>
+                        <Route path="/clipboard" element={<Clipboard/>}/>
+                        <Route path="/settings" element={<Settings/>}/>
+                    </Routes>
+                </MainLayout>
+            </HashRouter>
         </ConfigProvider>
     );
 }

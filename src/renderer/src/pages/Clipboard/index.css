@@ -1,0 +1,95 @@
+/* Clipboard 页面骨架与页头/页脚：各区块组件的样式跟随组件放在
+   components/<组件名>/index.css。配色沿用 App.tsx 的主题 token
+   （primary #3B82F6 / bg #171A21 / container #20242D / border #303642） */
+
+.clipboard-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+/* 页头 */
+.clip-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.clip-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: #e5e7eb;
+}
+
+.clip-subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+/* 绿色状态胶囊（页头 / 快速访问共用） */
+.clip-badge {
+    flex-shrink: 0;
+    padding: 3px 12px;
+    border: 1px solid rgba(74, 222, 128, 0.2);
+    border-radius: 999px;
+    background: rgba(74, 222, 128, 0.12);
+    color: #4ade80;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* 页脚 */
+.clip-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 28px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+
+/* 最近 / 已固定 双栏 */
+.clip-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+/* 底部悬浮下滚按钮（sticky 吸附在内容区底部居中） */
+.clip-scroll-btn {
+    position: sticky;
+    bottom: 20px;
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    margin: 16px auto 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid #3d4656;
+    border-radius: 50%;
+    background: #2c3442;
+    color: #e5e7eb;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transition: background 0.15s;
+}
+
+.clip-scroll-btn:hover {
+    background: #353e4f;
+}
+
+/* 窗口较窄时双栏改为单列 */
+@media (max-width: 820px) {
+    .clip-columns {
+        grid-template-columns: 1fr;
+    }
+}
