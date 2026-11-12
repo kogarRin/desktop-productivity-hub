@@ -1,0 +1,75 @@
+/* MainLayout：结构与配色由 antd Layout / Menu 组件 + App.tsx 的主题 token 负责，
+   这里只保留组件覆盖不了的部分（窗口拖拽区、品牌图标、版本号、body 重置）。 */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background: #171a21;
+    color: #e5e7eb;
+}
+
+.main-layout {
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 顶部标题栏：无边框窗口拖拽区 */
+.app-header {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #303642;
+    -webkit-app-region: drag;
+    user-select: none;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.brand-icon {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    color: white;
+    background: #2563eb;
+}
+
+/* 侧边栏：Menu 占满剩余高度，版本号固定在底部 */
+.sider-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.app-menu {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.sidebar-footer {
+    padding: 12px 16px;
+    color: #8490a3;
+    font-size: 12px;
+}
+
+/* 页面内容 */
+.app-content {
+    padding: 24px;
+    overflow-y: auto;
+}

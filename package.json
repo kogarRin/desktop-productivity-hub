@@ -17,9 +17,11 @@
   },
   "postinstall": "electron-builder install-app-deps",
   "dependencies": {
+    "@ant-design/icons": "^6.3.4",
     "antd": "^6.7.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5"
   },
   "devDependencies": {
     "@electron-toolkit/preload": "^3.0.2",
