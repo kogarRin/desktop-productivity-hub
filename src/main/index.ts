@@ -45,7 +45,7 @@ app.whenReady().then(() => {
     initializeDatabase()
 
     /**
-     * IPC part：注册剪贴板通道，须在窗口创建前完成
+     * IPC 事件注册
      */
     registerClipboardIpc(new ClipboardRepository(getDatabase()))
 

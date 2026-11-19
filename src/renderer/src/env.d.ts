@@ -14,6 +14,8 @@ declare global {
             getRecent: () => Promise<ClipboardRow[]>;
             /** 新增一条剪贴板记录 */
             insertRecent: (item: ClipboardRowInput) => Promise<ClipboardRow>;
+
+            clearAllRecent: () => void
         };
     }
 }
