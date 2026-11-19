@@ -1,36 +1,44 @@
 import {useEffect, useRef, useState} from 'react'
-import {DownOutlined} from '@ant-design/icons'
 import QuickAccessCard from '@/pages/Clipboard/components/QuickAccessCard'
 import ClipboardSection from '@/pages/Clipboard/components/ClipboardSection'
 import {BookmarkIcon} from '@/pages/Clipboard/components/icons'
-import {pinnedItems, recentItems} from '@/pages/Clipboard/data'
-import type {ClipboardChangePayload} from '@type/clipboard'
+import {RECENT_LIMIT} from '@type/clipboard'
+import type {ClipboardChangePayload, ClipboardRow} from '@type/clipboard'
 import '@/pages/Clipboard/index.css'
 
 function Clipboard(): React.JSX.Element {
     const pageRef = useRef<HTMLDivElement>(null)
-
-    // 页面滚动容器是 MainLayout 的 .app-content
-    const scrollDown = (): void => {
-        const scroller = pageRef.current?.closest<HTMLElement>('.app-content')
-        if (scroller) {
-            scroller.scrollBy({top: scroller.clientHeight * 0.8, behavior: 'smooth'})
-        }
-    }
-
+    const [recentItems, setRecentItems] = useState<ClipboardRow[]>([]);
     const [latestText, setLatestText] = useState('')
 
-    useEffect(() => {
-        // 浏览器预览等没有 preload 的环境下跳过订阅
-        if (!window.api?.onClipboardChange) return
+    async function clear(){
+        setLatestText("")
+        setRecentItems([])
+        return await window.api.clearAllRecent()
+    }
 
-        return window.api.onClipboardChange(
-            (data: ClipboardChangePayload) => {
-                setLatestText(data.text)
+    useEffect(() => {
+        window.api.getRecent().then((data) => setRecentItems(data))
+
+        return window.api.onClipboardChange(async (data: ClipboardChangePayload) => {
+            setLatestText(data.text)
+            try {
+                const row = await window.api.insertRecent({
+                    content: data.text,
+                    is_pinned: false,
+                    created_at: data.timestamp
+                })
+                // 直接把新行塞进列表，省一次往返
+                setRecentItems((prev) => [row, ...prev].slice(0, RECENT_LIMIT))
+            } catch (err) {
+                console.error('保存剪贴板记录失败', err)
             }
-        )
+        })
     }, [])
 
+    useEffect(() => {
+
+    }, [recentItems]);
 
     return (
         <div className="clipboard-page" ref={pageRef}>
@@ -54,14 +62,14 @@ function Clipboard(): React.JSX.Element {
                     title="最近"
                     items={recentItems}
                     action={(
-                        <button type="button" className="clip-view-all">
-                            查看全部 →
+                        <button type="button" className="clip-view-all" onClick={async ()=>{await clear()}}>
+                            clear
                         </button>
                     )}
                 />
                 <ClipboardSection
                     title="已固定"
-                    items={pinnedItems}
+                    items={[]}
                     action={<BookmarkIcon/>}
                     pinned
                 />
@@ -69,19 +77,8 @@ function Clipboard(): React.JSX.Element {
 
             {/* 页脚 */}
             <footer className="clip-footer">
-                <span>本地剪贴板存储</span>
-                <span>隐私已保护</span>
             </footer>
 
-            {/* 底部悬浮下滚按钮 */}
-            <button
-                type="button"
-                className="clip-scroll-btn"
-                aria-label="向下滚动"
-                onClick={scrollDown}
-            >
-                <DownOutlined/>
-            </button>
         </div>
     )
 }

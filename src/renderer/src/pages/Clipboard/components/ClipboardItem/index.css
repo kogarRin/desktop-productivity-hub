@@ -1,8 +1,13 @@
 /* 剪贴板条目卡片 */
 .clip-item {
-    padding: 14px 16px;
+    /* 卡片等高：.clip-list 用 --clip-item-height 计算「可见 N 条」的列表高度
+       （变量定义见 ClipboardSection/index.css） */
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    height: var(--clip-item-height, 88px);
+    padding: 9px 12px;
     border: 1px solid #303642;
-    border-radius: 12px;
+    border-radius: 10px;
     background: #20242d;
     transition: border-color 0.15s;
 }
@@ -15,15 +20,15 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
 }
 
 .clip-tag {
-    padding: 2px 8px;
-    border-radius: 6px;
+    padding: 1px 7px;
+    border-radius: 5px;
     background: #2a303c;
     color: #cbd5e1;
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.5;
 }
 
@@ -35,7 +40,7 @@
 .clip-item-pin {
     flex-shrink: 0;
     color: #6b7280;
-    font-size: 14px;
+    font-size: 12px;
 }
 
 .clip-item-pin.is-pinned {
@@ -43,17 +48,19 @@
 }
 
 .clip-item-content {
-    margin: 12px 0 0;
+    margin: 8px 0 0;
     overflow: hidden;
     color: #e5e7eb;
-    font-size: 15px;
+    font-size: 13px;
     line-height: 1.4;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .clip-item-meta {
-    margin: 8px 0 0;
+    margin: 6px 0 0;
     color: #6b7280;
-    font-size: 12px;
+    font-size: 11px;
+    /* 固定行高，保证卡片内容高度可预期，不与 --clip-item-height 打架 */
+    line-height: 1.4;
 }
