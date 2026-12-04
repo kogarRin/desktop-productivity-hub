@@ -1,0 +1,14 @@
+/* Launcher 页面样式：配色沿用 App.tsx 的主题 token */
+
+.launcher-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #e5e7eb;
+}
+
+.launcher-desc {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: #9ca3af;
+}

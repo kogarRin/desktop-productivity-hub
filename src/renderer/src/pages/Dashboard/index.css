@@ -1,0 +1,323 @@
+/* Dashboard 页面样式：布局对齐设计稿，配色沿用 App.tsx 的主题 token
+   （primary #3B82F6 / bg #171A21 / container #20242D / border #303642） */
+
+.dashboard-page {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 顶部标题行 */
+.dash-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dash-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #e5e7eb;
+}
+
+.dash-topbar-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.dash-icon-btn {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #303642;
+    border-radius: 50%;
+    background: transparent;
+    color: #9ca3af;
+    font-size: 15px;
+    cursor: pointer;
+    transition:
+        color 0.15s,
+        border-color 0.15s,
+        background 0.15s;
+}
+
+.dash-icon-btn:hover {
+    color: #e5e7eb;
+    border-color: #3d4656;
+    background: #20242d;
+}
+
+/* 问候语 */
+.dash-greeting {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #3b82f6;
+}
+
+/* 通用卡片 */
+.dash-card {
+    background: #20242d;
+    border: 1px solid #303642;
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+
+/* Quick Launcher 卡片 */
+.dash-launcher {
+    margin-top: 24px;
+}
+
+.dash-launcher-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.dash-launcher-icon {
+    font-size: 17px;
+    color: #3b82f6;
+}
+
+.dash-launcher-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #e5e7eb;
+}
+
+.dash-badge {
+    margin-left: auto;
+    padding: 3px 12px;
+    border: 1px solid rgba(74, 222, 128, 0.2);
+    border-radius: 999px;
+    background: rgba(74, 222, 128, 0.12);
+    color: #4ade80;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.dash-launcher-desc {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+/* 卡片内搜索框（下陷底色的输入条） */
+.dash-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    margin-top: 14px;
+    padding: 0 14px;
+    border-radius: 10px;
+    background: #171a21;
+    transition: box-shadow 0.15s;
+}
+
+.dash-search:focus-within {
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+.dash-search-icon {
+    font-size: 15px;
+    color: #6b7280;
+}
+
+.dash-search input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #e5e7eb;
+    font-size: 14px;
+}
+
+.dash-search input::placeholder {
+    color: #6b7280;
+}
+
+.dash-search-kbd {
+    font-family: inherit;
+    font-size: 12px;
+    color: #9ca3af;
+    white-space: nowrap;
+}
+
+/* 区块标题行 */
+.dash-section {
+    margin-top: 28px;
+}
+
+.dash-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.dash-section-head h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #e5e7eb;
+}
+
+.dash-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #3b82f6;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.dash-link:hover {
+    text-decoration: underline;
+}
+
+/* 工具卡片 */
+.dash-tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.dash-tool-card:hover {
+    border-color: #3d4656;
+}
+
+.dash-tool-icon {
+    font-size: 20px;
+}
+
+.dash-tool-icon.tone-blue {
+    color: #3b82f6;
+}
+
+.dash-tool-icon.tone-amber {
+    color: #f59e0b;
+}
+
+.dash-tool-name {
+    margin: 12px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #e5e7eb;
+}
+
+.dash-tool-desc {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+.dash-tool-meta {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: #e5e7eb;
+}
+
+.dash-tool-meta.is-link {
+    color: #3b82f6;
+}
+
+/* Recent activity */
+.dash-activity {
+    margin-top: 16px;
+}
+
+.dash-activity-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #e5e7eb;
+}
+
+.dash-activity-list {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dash-activity-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+}
+
+.dash-activity-item + .dash-activity-item {
+    border-top: 1px solid rgba(48, 54, 66, 0.6);
+}
+
+.dash-act-icon {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.dash-act-icon.tone-blue {
+    color: #3b82f6;
+    background: rgba(59, 130, 246, 0.12);
+}
+
+.dash-act-icon.tone-amber {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.dash-act-icon.tone-gray {
+    color: #9ca3af;
+    background: rgba(156, 163, 175, 0.12);
+}
+
+.dash-act-text {
+    flex: 1;
+    font-size: 13px;
+    color: #e5e7eb;
+}
+
+.dash-act-time {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* 底部悬浮下滚按钮（sticky 吸附在内容区底部居中） */
+.dash-scroll-btn {
+    position: sticky;
+    bottom: 20px;
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    margin: 24px auto 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid #3d4656;
+    border-radius: 50%;
+    background: #2c3442;
+    color: #e5e7eb;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transition: background 0.15s;
+}
+
+.dash-scroll-btn:hover {
+    background: #353e4f;
+}
+
+/* 窗口较窄时工具卡片改为单列 */
+@media (max-width: 640px) {
+    .dash-tool-grid {
+        grid-template-columns: 1fr;
+    }
+}

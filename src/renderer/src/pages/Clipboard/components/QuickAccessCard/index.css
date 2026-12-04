@@ -1,0 +1,87 @@
+/* 快速访问卡片 */
+.clip-card {
+    background: #20242d;
+    border: 1px solid #303642;
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+
+.clip-quick {
+    margin-top: 20px;
+}
+
+.clip-quick-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.clip-quick-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #e5e7eb;
+}
+
+.clip-icon-keyboard {
+    width: 18px;
+    height: 18px;
+    color: #6b7280;
+}
+
+.clip-quick-desc {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+.clip-shortcut-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.clip-keys {
+    display: flex;
+    gap: 8px;
+}
+
+.clip-key {
+    min-width: 44px;
+    height: 40px;
+    display: inline-grid;
+    place-items: center;
+    padding: 0 12px;
+    border: 1px solid #3a4250;
+    border-radius: 8px;
+    background: #2a303c;
+    color: #e5e7eb;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.clip-quick-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.clip-btn {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #2b3341;
+    color: #e5e7eb;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.clip-btn:hover {
+    background: #353e4f;
+}
